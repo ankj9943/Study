@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공부자료 전자책 + 시험</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eef3;--paper:#fbfcfd;--ink:#1c2733;--sub:#5b6b7b;--line:#cfd8e1;--accent:#1f5f8b;--hl:#ffe27a;--ok:#2e7d4f;--no:#b3392f;--cover:#17324a;--cover-ink:#f3f6f9;
+--serif:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--on:#fff;--sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f161d;--paper:#1a242e;--ink:#e6edf3;--sub:#9aabbb;--line:#2e3c4a;--accent:#6db3e0;--hl:#5c4d10;--ok:#6cc58f;--no:#ef8a80;--cover:#0b1f30;--on:#0b1f30}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+body{min-height:100vh;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub);margin:4px 2px 10px}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 4px;box-shadow:-6px 0 0 -2px var(--line),0 10px 28px rgba(20,40,60,.12);padding:26px 22px 34px;min-height:62vh;font-family:var(--serif);line-height:1.85;font-size:17px;word-break:keep-all;overflow-wrap:break-word;position:relative}
+.page.flip{animation:flip .35s ease}
+@keyframes flip{from{opacity:.2;transform:perspective(900px) rotateY(-8deg) translateX(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.flip{animation:none}}
+.page p{margin:0 0 14px}
+mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px;font-weight:500}
+.note{font-family:var(--sans);font-size:14px;color:var(--sub);border-top:1px dashed var(--line);padding-top:12px;margin-top:20px;line-height:1.6}
+.term{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:16px;line-height:1.65}.term b{display:block;margin-bottom:2px}
+.pno{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--sans);font-size:12px;color:var(--sub)}
+.cover{background:var(--cover);color:var(--cover-ink);border-color:var(--cover);display:flex;flex-direction:column;justify-content:center;text-align:left}
+.cover h2{font-size:34px;line-height:1.35;margin:8px 0 16px}
+.cover small{font-family:var(--sans);opacity:.75;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--sans);font-size:14px;background:var(--hl);padding:4px 12px;border-radius:14px}
+input[type=range]{accent-color:var(--accent)}
+.nav{display:flex;gap:10px;margin-top:14px}
+button{font:inherit;font-family:var(--sans);font-size:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:13px 16px;border-radius:10px;cursor:pointer;min-height:48px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.nav button{flex:1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card input,.card textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:10px;background:transparent;color:var(--ink)}
+.card textarea{min-height:110px;margin-top:8px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1}
+.hint{color:var(--sub);font-size:14px;line-height:1.6;margin:6px 2px 14px}
+.q{font-family:var(--serif);font-size:19px;line-height:1.8;margin:6px 0 18px}
+.lv{display:inline-block;font-family:var(--sans);font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--accent);color:var(--accent);margin-right:6px}
+.ch{display:block;width:100%;text-align:left;margin-bottom:10px;font-family:var(--serif);font-size:17px}
+.ch.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.ch.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--paper))}
+.exp{font-family:var(--sans);font-size:15px;line-height:1.7;background:var(--bg);border-radius:10px;padding:12px;margin-top:6px}
+.score{font-size:54px;font-family:var(--serif);margin:6px 0}
+.res{font-family:var(--sans);font-size:14px;line-height:1.6;padding:9px 0;border-bottom:1px solid var(--line)}
+.ask{text-align:center;font-family:var(--serif);font-size:22px;margin:18px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const STOP=new Set(['그리고','하지만','그러나','때문에','이러한','있는','하는','되는','같은','위해','통해','대한','것이','수있다','때문']);
+const SAMPLE=[
+ {t:'광합성',x:'광합성은 식물이 빛 에너지를 이용해 양분을 만드는 과정이다. 광합성은 엽록체에서 일어난다. 엽록소는 빛을 흡수하는 초록색 색소이다. 광합성에는 이산화탄소와 물이 필요하다. 광합성의 결과로 포도당과 산소가 만들어진다.'},
+ {t:'세포호흡',x:'세포호흡은 포도당을 분해해 에너지를 얻는 과정이다. 세포호흡은 미토콘드리아에서 주로 일어난다. 세포호흡에는 산소가 필요하다. 세포호흡의 결과로 이산화탄소와 물이 만들어진다. 이때 만들어진 에너지는 ATP에 저장된다.'},
+ {t:'생태계',x:'생태계는 생물과 환경이 서로 영향을 주고받는 체계이다. 생산자는 광합성으로 양분을 만드는 생물이다. 소비자는 다른 생물을 먹어 양분을 얻는다. 분해자는 죽은 생물을 분해해 물질을 순환시킨다. 먹이 사슬은 먹고 먹히는 관계를 나타낸 것이다.'}];
+let mats=SAMPLE.map(m=>({...m})), book=[], S={};
+
+/* ---------- 텍스트 분석 ---------- */
+const stem=w=>{w=w.replace(/[^\p{L}\p{N}]/gu,'');const r=w.replace(/(에서는|에서|으로|까지|부터|이다|입니다|은|는|이|가|을|를|의|에|로|와|과|도|만)$/,'');return r.length>=2?r:w};
+const split=t=>t.split(/(?<=[.!?。])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>6);
+const kws=s=>{const seen=new Set();return s.split(/\s+/).map(stem).filter(w=>w.length>=2&&!STOP.has(w)&&!seen.has(w)&&seen.add(w)&&s.includes(w)).sort((a,b)=>b.length-a.length)};
+
+const DEFAULT_MODEL='openai/gpt-oss-120b';
+let CFG={key:'',model:DEFAULT_MODEL,every:0};
+try{CFG={...CFG,...JSON.parse(localStorage.getItem('groqCfg')||'{}')}}catch(e){}
+const evEvery=()=>CFG.every>0?CFG.every:(book.length<=4?1:Math.ceil(book.length/4));
+const isExam=ci=>ci===book.length-1||(ci+1)%evEvery()===0;
+const grpStart=ci=>{let j=ci-1;while(j>=0&&!isExam(j))j--;return j+1};
+const sleep=ms=>new Promise(o=>setTimeout(o,ms));
+const saveCfg=()=>{try{localStorage.setItem('groqCfg',JSON.stringify(CFG))}catch(e){}};
+// Groq 종료 모델이 브라우저 설정에 남아 있으면 새 기본 모델로 자동 교체
+if(CFG.model==='llama-3.3-70b-versatile'||!CFG.model) { CFG.model=DEFAULT_MODEL; saveCfg(); }
+/* ---------- 파일 읽기 (PDF / ASC / TXT) ---------- */
+const WURL='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+async function loadPdfJs(){
+  if(window.pdfjsLib)return;
+  await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('PDF 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인하세요'));document.head.appendChild(sc)});
+  try{const w=await(await fetch(WURL)).text();pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}))}catch(e){pdfjsLib.GlobalWorkerOptions.workerSrc=WURL}
+}
+const H1=/^[\u3131-\uD79D]$/;
+function fixSpaced(t){
+  const tk=t.split(' ');if(tk.length<20||tk.filter(w=>H1.test(w)).length/tk.length<.3)return t;
+  let o='',pv=false;for(const w of tk){const one=H1.test(w);o+=(o&&!(one&&pv)?' ':'')+w;pv=one}return o;
+}
+async function pdfText(buf){
+  await loadPdfJs();
+  const doc=await pdfjsLib.getDocument({data:buf}).promise,out=[];
+  for(let n=1;n<=doc.numPages;n++){
+    const tc=await(await doc.getPage(n)).getTextContent();
+    let t='',prev=null;
+    tc.items.forEach(it=>{
+      if(!it.str&&!it.hasEOL)return;
+      const x=it.transform[4],y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;
+      if(prev){if(Math.abs(y-prev.y)>h*.6)t+='\n';else if(x-(prev.x+prev.w)>h*.25)t+=' '}
+      t+=it.str;prev={x,y,w:it.width};if(it.hasEOL){t+='\n';prev=null}
+    });
+    out.push(fixSpaced(t.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean).map(l=>/[.!?。]$/.test(l)?l:(/(다|요|음|함)$/.test(l)?l+'.':l)).join(' ')));
+  }
+  return out.join(' ');
+}
+function decode(buf){
+  const u=new Uint8Array(buf);
+  if((u[0]===0xFF&&u[1]===0xFE)||(u[1]===0&&u[3]===0))return new TextDecoder('utf-16le').decode(buf);
+  return new TextDecoder('utf-8').decode(buf);
+}
+const SI=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+const fmtSI=(v,u)=>{const [d,p]=SI.find(x=>Math.abs(v)>=x[0])||SI[SI.length-1];return `${+(v/d).toPrecision(3)}${p}${u}`};
+function parseVal(s){
+  const m=String(s).trim().match(/^([+-]?\d*\.?\d+(?:e[+-]?\d+)?)\s*(meg|g|t|k|m|u|µ|μ|n|p|f)?/i);if(!m)return NaN;
+  const f={meg:1e6,g:1e9,t:1e12,k:1e3,m:1e-3,u:1e-6,'µ':1e-6,'μ':1e-6,n:1e-9,p:1e-12,f:1e-15}[(m[2]||'').toLowerCase()]||1;
+  return parseFloat(m[1])*f;
+}
+function parseASC(raw,name){
+  const comps=[],dirs=[],flags=new Set();let cur=null,m;
+  for(const l of raw.split(/\r?\n/)){
+    if(m=l.match(/^SYMBOL\s+(\S+)/)){cur={sym:m[1].split(/[\\/]/).pop().toLowerCase(),name:'',val:''};comps.push(cur)}
+    else if(m=l.match(/^SYMATTR\s+InstName\s+(.+)/)){if(cur)cur.name=m[1].trim()}
+    else if(m=l.match(/^SYMATTR\s+Value\s+(.+)/)){if(cur)cur.val=m[1].trim()}
+    else if(m=l.match(/^TEXT\s+-?\d+\s+-?\d+\s+\S+\s+\d+\s*!(.+)/)){m[1].split('\\n').forEach(d=>d.trim()&&dirs.push(d.trim()))}
+    else if(m=l.match(/^FLAG\s+-?\d+\s+-?\d+\s+(\S+)/)){if(m[1]!=='0')flags.add(m[1])}
+  }
+  const K={res:['저항','Ω'],res2:['저항','Ω'],cap:['커패시터','F'],cap2:['커패시터','F'],ind:['인덕터','H'],ind2:['인덕터','H'],voltage:['전압원','V'],current:['전류원','A'],diode:['다이오드','']};
+  const items=comps.filter(c=>K[c.sym]).map(c=>({...c,k:K[c.sym][0],u:K[c.sym][1],v:parseVal(c.val)}));
+  const show=c=>`${c.k} ${c.name}(${isNaN(c.v)||!c.u?c.val:fmtSI(c.v,c.u)})`;
+  const o=[`"${name}"은 LTspice로 그린 회로도 파일이다.`];
+  if(items.length)o.push(`이 회로에 사용된 소자는 ${items.map(show).join(', ')}이다.`);
+  const E={저항:'저항은 전류의 흐름을 방해하고 전압을 나누는 소자이다.',커패시터:'커패시터는 전하를 저장하는 소자이며 전압이 서서히 변하게 만든다.',인덕터:'인덕터는 전류의 변화를 막는 코일 소자이다.',전압원:'전압원은 회로에 전압을 공급하는 소자이다.',다이오드:'다이오드는 전류를 한 방향으로만 흐르게 하는 소자이다.'};
+  [...new Set(items.map(c=>c.k))].forEach(k=>E[k]&&o.push(E[k]));
+  items.filter(c=>c.k==='전압원').forEach(c=>o.push(`전압원 ${c.name}의 설정은 ${c.val}이다.`));
+  const R=items.find(c=>c.k==='저항'&&c.v>0),C=items.find(c=>c.k==='커패시터'&&c.v>0);let rc=null;
+  if(R&&C){
+    const tau=R.v*C.v,fc=1/(2*Math.PI*tau),vs=items.find(c=>c.k==='전압원');let V=1;
+    if(vs){const pm=vs.val.match(/^(?:PULSE|SINE)\(\s*\S+\s+(\S+)/i);const x=parseVal(pm?pm[1]:vs.val);if(x>0)V=x}
+    rc={R:R.v,C:C.v,V};
+    o.push('RC 회로는 저항과 커패시터를 연결한 회로이다.','시정수는 저항 R과 커패시터 C의 곱인 RC이다.',
+      `이 회로의 시정수는 ${R.name}×${C.name} = ${fmtSI(R.v,'Ω')}×${fmtSI(C.v,'F')} = ${fmtSI(tau,'s')}이다.`,
+      '시정수만큼 시간이 지나면 충전 전압은 최종값의 약 63.2%에 도달한다.',
+      `충전이 거의 끝나는 시간은 약 5τ인 ${fmtSI(5*tau,'s')}이다.`,
+      `차단 주파수는 fc = 1/(2πRC) ≈ ${fmtSI(fc,'Hz')}이다.`,
+      '차단 주파수는 저역통과 필터에서 출력이 입력의 약 70.7%로 줄어드는 주파수이다.');
+  }
+  dirs.forEach(d=>{
+    if(/^\.tran/i.test(d))o.push('과도 해석(.tran)은 시간에 따른 전압과 전류의 변화를 계산하는 해석이다.',`이 회로의 시뮬레이션 설정은 ${d}이다.`);
+    else if(/^\.ac/i.test(d))o.push('교류 해석(.ac)은 주파수에 따른 회로의 응답을 계산하는 해석이다.',`이 회로의 주파수 해석 설정은 ${d}이다.`);
+    else if(/^\.op/i.test(d))o.push('동작점 해석(.op)은 직류 상태의 전압과 전류를 계산하는 해석이다.');
+    else if(/^\.dc/i.test(d))o.push('직류 스윕(.dc)은 전원 값을 바꿔 가며 회로의 응답을 계산하는 해석이다.');
+  });
+  if(flags.size)o.push(`이름이 붙은 노드는 ${[...flags].join(', ')}이다.`);
+  return {text:o.join(' '),rc};
+}
+function drawRC(R,C,V){
+  const tau=R*C,W=320,H=200,x0=34,y0=170,gw=270,gh=140,pt=[];
+  for(let i=0;i<=60;i++){const t=i/60*5;pt.push(`${(x0+t/5*gw).toFixed(1)},${(y0-(1-Math.exp(-t))*gh).toFixed(1)}`)}
+  const tx=x0+gw/5,ty=y0-.632*gh;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="RC 충전 곡선" style="font-family:var(--sans);font-size:11px"><line x1="${x0}" y1="${y0}" x2="${x0+gw}" y2="${y0}" stroke="var(--sub)"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0-gh-8}" stroke="var(--sub)"/>
+  <line x1="${x0}" y1="${y0-gh}" x2="${x0+gw}" y2="${y0-gh}" stroke="var(--line)" stroke-dasharray="4 3"/>
+  <line x1="${x0}" y1="${ty}" x2="${tx}" y2="${ty}" stroke="var(--line)" stroke-dasharray="4 3"/><line x1="${tx}" y1="${ty}" x2="${tx}" y2="${y0}" stroke="var(--line)" stroke-dasharray="4 3"/>
+  <polyline points="${pt.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="${tx}" cy="${ty}" r="4.5" fill="var(--accent)"/>
+  <text x="${x0+4}" y="${y0-gh-5}" fill="var(--sub)">${fmtSI(V,'V')}</text><text x="${tx+8}" y="${ty+16}" fill="var(--ink)">τ에서 63.2% (${fmtSI(.632*V,'V')})</text>
+  <text x="${tx-6}" y="${y0+14}" fill="var(--sub)">${fmtSI(tau,'s')}</text><text x="${x0+gw-6}" y="${y0+14}" fill="var(--sub)" text-anchor="end">5τ = ${fmtSI(5*tau,'s')}</text></svg>`;
+}
+function bindRC(rc){
+  const f=()=>{const R=rc.R*10**$('#rr').value,C=rc.C*10**$('#rcc').value;
+    $('#rcsvg').innerHTML=drawRC(R,C,rc.V);
+    $('#rcl').textContent=`R = ${fmtSI(R,'Ω')} · C = ${fmtSI(C,'F')} · 시정수 τ = ${fmtSI(R*C,'s')} · 차단 주파수 fc ≈ ${fmtSI(1/(2*Math.PI*R*C),'Hz')}`};
+  $('#rr').oninput=f;$('#rcc').oninput=f;f();
+}
+function ruleChapter(m,i){
+  const sents=split(m.x).map(t=>({t,k:kws(t)})).filter(s=>s.k.length);
+  const pages=[{type:'cover'},{type:'intro',hook:`이 책은 “${m.t.trim()||'자료 '+(i+1)}”을 다룹니다. 쪽마다 핵심어를 형광펜으로 표시했어요. 다 읽은 뒤 시험으로 확인해 보세요. (AI 키를 넣으면 기초 지식과 쉬운 풀이가 함께 만들어져요.)`,goals:[]}];
+  for(let j=0;j<sents.length;j+=3)pages.push({type:'body',s:sents.slice(j,j+3)});
+  if(m.rc)pages.push({type:'rc'});
+  pages.push({type:'sum'});
+  return {title:m.t.trim()||`자료 ${i+1}`,sents,pages,rc:m.rc};
+}
+async function groq(prompt){
+  const send=async model=>fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+CFG.key},
+    body:JSON.stringify({model,temperature:.4,max_tokens:6500,response_format:{type:'json_object'},
+      messages:[{role:'system',content:'너는 학습 교재 편집자다. 반드시 JSON 객체 하나만 출력한다.'},{role:'user',content:prompt}]})});
+  let model=CFG.model||DEFAULT_MODEL,r;
+  for(let t=0;t<4;t++){
+    r=await send(model);
+    if(r.status!==429)break;
+    const w=Math.min(60,Math.max(20,+r.headers.get('retry-after')||0));
+    if($('#ld'))$('#ld').textContent+=` (사용량 한도 — ${w}초 대기)`;
+    await new Promise(o=>setTimeout(o,w*1000));
+  }
+  if(!r.ok){
+    const raw=await r.text();
+    let msg=raw;try{msg=JSON.parse(raw).error?.message||raw}catch(e){}
+    // 사용자가 이전 모델/잘못된 모델을 저장해 둔 경우, 현재 기본 모델로 한 번 자동 재시도
+    if((r.status===404||/model.*(does not exist|not found|access)/i.test(msg))&&model!==DEFAULT_MODEL){
+      CFG.model=DEFAULT_MODEL;saveCfg();
+      if($('#mdl'))$('#mdl').value=DEFAULT_MODEL;
+      if($('#ld'))$('#ld').textContent='사용할 수 없는 모델이어서 GPT-OSS 120B로 바꿔 다시 시도합니다…';
+      r=await send(DEFAULT_MODEL);
+      if(!r.ok){const retryText=await r.text();let retryMsg=retryText;try{retryMsg=JSON.parse(retryText).error?.message||retryText}catch(e){}throw new Error('Groq API '+r.status+': '+retryMsg.slice(0,220))}
+    }else{
+      if(r.status===401)throw new Error('Groq API 키가 올바르지 않거나 만료됐어요. API 키를 확인해 주세요.');
+      if(r.status===404)throw new Error('Groq 모델을 찾을 수 없어요. Groq 모델 ID을 openai/gpt-oss-120b로 설정해 주세요.');
+      throw new Error('Groq API '+r.status+': '+String(msg).slice(0,220));
+    }
+  }
+  const d=await r.json();return JSON.parse(d.choices[0].message.content);
+}
+async function aiChapter(m,title){
+  const d=await groq(`다음 공부자료 "${title}"를 중학생도 쉽게 이해할 수 있는 전자책으로 바꿔줘. 자료에 없는 사실은 지어내지 마.
+JSON 형식: {"intro":{"hook":"이 주제가 왜 필요한지 보여주는 짧고 흥미로운 오프닝 2~3문장","goals":["이 책을 읽고 나면 할 수 있는 것"]},"prereq":[{"term":"먼저 알아야 할 기초 용어","desc":"초보자도 이해할 쉬운 설명 1~2문장"}],"pages":[{"text":"쉬운 설명","keys":["핵심어"]}],"summary":["핵심 정리 한 줄"],"questions":[{"lv":1,"q":"문제","choices":["보기1","보기2","보기3","보기4"],"ans":0,"exp":"해설"}]}
+규칙: 전체를 쉬운 말과 짧은 문장으로 쓴다. 원문은 PDF에서 추출돼 글자 사이 띄어쓰기가 깨져 있을 수 있으니 올바른 한국어 띄어쓰기로 바로잡아 쓴다. goals는 2~4개, prereq는 이 자료를 이해하는 데 필요한 기초 지식 2~4개. pages는 4~8쪽, 한 쪽에 한 개념이고 text는 문단을 \\n으로 나누며 한 문단은 2문장 이하, 비유나 예시를 포함한다. keys는 text 안에 그대로 나오는 단어 1~3개. questions는 정확히 20개: lv1(기본 개념 확인) 12개, lv2(응용·추론, 헷갈리는 보기) 8개. 모두 4지선다, ans는 정답 인덱스(0~3).
+자료:
+${m.x.slice(0,7000)}`);
+  const pages=(d.pages||[]).filter(x=>x&&x.text).map(x=>({type:'body',ai:true,text:String(x.text),keys:(x.keys||[]).map(String)}));
+  const front=[];
+  if(d.intro&&d.intro.hook)front.push({type:'intro',hook:String(d.intro.hook),goals:(d.intro.goals||[]).map(String)});
+  const pr=(d.prereq||[]).filter(x=>x&&x.term&&x.desc).map(x=>({term:String(x.term),desc:String(x.desc)}));
+  if(pr.length)front.push({type:'prereq',items:pr});
+  const qs=(d.questions||[]).filter(q=>q&&q.q&&Array.isArray(q.choices)&&q.choices.length>=2&&Number.isInteger(q.ans)&&q.ans>=0&&q.ans<q.choices.length).map(q=>{
+    const ch=shuf(q.choices.map((c,i)=>({c:String(c),r:i===q.ans})));
+    return {lv:q.lv===2?2:1,q:String(q.q),ch:ch.map(x=>x.c),ans:ch.findIndex(x=>x.r),exp:`정답: ${ch.find(x=>x.r).c}\n${q.exp||''}`};
+  });
+  if(!pages.length||qs.length<5)throw new Error('AI 응답이 올바르지 않아요');
+  return {pages:[...front,...pages],sum:(d.summary||[]).map(String),qs};
+}
+async function build(){
+  const ms=mats.filter(m=>m.x.trim()),warn=[];book=[];
+  for(let i=0;i<ms.length;i++){
+    const c=ruleChapter(ms[i],i);
+    if(CFG.key.trim()){
+      $('#ld').textContent=`AI가 ${i+1}/${ms.length}권을 만드는 중… (${c.title})`;
+      if(i>0)await sleep(4000);
+      try{const a=await aiChapter(ms[i],c.title);c.pages=[{type:'cover'},...a.pages,...(c.rc?[{type:'rc'}]:[]),{type:'sum'}];c.sum=a.sum;c.qs=a.qs;c.ai=true}
+      catch(e){warn.push(`${c.title}: ${e.message}`)}
+    }
+    if(c.sents.length||c.ai)book.push(c);
+  }
+  return warn;
+}
+
+/* ---------- 문제 만들기 ---------- */
+function ruleQs(c,all){
+  const L=[];
+  c.sents.forEach(s=>{
+    const k=s.k[0], bl=s.t.replace(k,'＿＿＿＿');
+    const ch=shuf([k,...shuf(all.filter(w=>w!==k&&!s.t.includes(w))).slice(0,3)]);
+    L.push({lv:1,q:bl,ch,ans:ch.indexOf(k),exp:`정답: ${k}\n${s.t}`});
+    const k2=s.k[1]||k, alt=shuf(all.filter(w=>w!==k2&&!s.t.includes(w)))[0];
+    if(Math.random()<.5||!alt)L.push({lv:2,q:s.t,ch:['O (맞다)','X (틀리다)'],ans:0,exp:`맞는 문장이에요.\n${s.t}`});
+    else L.push({lv:2,q:s.t.replace(k2,alt),ch:['O (맞다)','X (틀리다)'],ans:1,exp:`틀린 문장이에요. “${alt}”가 아니라 “${k2}”가 들어가야 해요.\n${s.t}`});
+  });
+  return L;
+}
+function makeBank(ci){
+  const last=ci===book.length-1, cs=last?book:book.slice(grpStart(ci),ci+1);
+  const all=[...new Set(book.flatMap(c=>c.sents.flatMap(s=>s.k.slice(0,2))))];
+  const qs=cs.flatMap(c=>c.qs||ruleQs(c,all));
+  const a=shuf(qs.filter(q=>q.lv===1)),b=shuf(qs.filter(q=>q.lv===2)),bank=[];
+  for(let i=0;bank.length<20&&(i<a.length||i<b.length);i++){if(a[i])bank.push(a[i]);if(bank.length<20&&b[i])bank.push(b[i])}
+  const p1=shuf(bank.filter(q=>q.lv===1)),p2=shuf(bank.filter(q=>q.lv===2));
+  let pick=[...p1.slice(0,3),...p2.slice(0,2)];
+  if(pick.length<5)pick=[...pick,...shuf(bank.filter(q=>!pick.includes(q))).slice(0,5-pick.length)];
+  return {bank:bank.length,pick:shuf(pick)};
+}
+
+/* ---------- 화면 ---------- */
+async function loadFiles(fs,st){
+  const bad=[];
+  for(const f of fs){
+    st.textContent=`읽는 중… ${f.name}`;
+    try{
+      const buf=await f.arrayBuffer(),base=f.name.replace(/\.[^.]+$/,''),ext=f.name.split('.').pop().toLowerCase();
+      let m;
+      if(ext==='pdf'){const x=await pdfText(buf);if(x.trim().length<20)throw new Error('글자를 읽을 수 없어요 (스캔 PDF는 지원하지 않아요)');m={t:base,x}}
+      else if(ext==='asc'){const a=parseASC(decode(buf),f.name);m={t:base,x:a.text,rc:a.rc}}
+      else m={t:base,x:decode(buf)};
+      mats=mats.filter(q=>q.x.trim());mats.push(m);
+    }catch(err){bad.push(`${f.name}: ${err.message}`)}
+  }
+  return bad;
+}
+async function startBuild(pre){
+  if(!CFG.key.trim()&&!confirm('Groq 키가 없으면 AI 없이 기본 방식으로 만들어요. 글이 거칠고 쪽수가 매우 많아질 수 있어요. 그래도 진행할까요?'))return setup();
+  app.innerHTML='<div class="page" style="min-height:40vh;display:flex;align-items:center;justify-content:center;text-align:center"><div id="ld">전자책을 만드는 중…</div></div>';
+  const warn=[...(pre||[]),...await build()];
+  if(!book.length){alert('만들 수 있는 자료가 없어요. 문장이 있는 자료를 넣어 주세요.');return setup()}
+  if(warn.length)alert('일부 자료는 건너뛰었거나 AI 변환에 실패해 기본 방식으로 만들었어요.\n'+warn.join('\n'));
+  openBook(0,0);
+}
+function setup(){
+  app.innerHTML=`<h1 style="font-size:28px;margin:8px 2px">공부자료 → 전자책</h1>
+  <p class="hint">공부자료를 여러 개 넣으면 자료 하나가 책 한 권(챕터)이 돼요. 챕터를 다 읽으면 시험 문제 20개 중 5문제가 나오고, 결과를 본 뒤 복습하거나 다음 챕터로 넘어갑니다.</p>
+  <div class="card"><b>Groq AI 설정</b><div class="hint" style="margin:4px 0 8px">API 키를 넣으면 AI가 쉽게 풀어쓴 전자책과 시험 문제 20개를 만들어요. 비워 두면 AI 없이 기본 방식으로 만들어요. 키는 이 브라우저에만 저장돼요.</div><input id="key" type="password" autocomplete="off" placeholder="gsk_..." value="${esc(CFG.key)}" aria-label="Groq API 키"><input id="mdl" style="margin-top:8px" value="${esc(CFG.model)}" aria-label="모델 이름"><select id="evy" style="margin-top:8px;width:100%;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)" aria-label="시험 간격">${[[0,'시험 간격: 자동 (권이 많으면 묶어서)'],[1,'시험 간격: 매 권마다'],[2,'시험 간격: 2권마다'],[3,'시험 간격: 3권마다'],[5,'시험 간격: 5권마다']].map(([v,l])=>`<option value="${v}" ${CFG.every===v?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div id="list"></div>
+  <div class="nav"><button id="add">+ 자료 추가</button><button id="smp">예시 불러오기</button></div>
+  <div class="nav"><button class="pri" id="dbtn">📁 폴더 선택 → 자동으로 전자책·시험 만들기</button></div><input type="file" id="dir" webkitdirectory multiple hidden>
+  <div class="nav"><button id="fbtn">📎 PDF · ASC · TXT 파일 불러오기</button></div><input type="file" id="fin" multiple accept=".pdf,.asc,.txt,.md" hidden><div class="hint" id="fst" role="status"></div>
+  <div class="nav"><button class="pri" id="go">전자책 만들기</button></div>`;
+  const list=$('#list');
+  list.innerHTML=mats.map((m,i)=>`<div class="card"><div class="row"><input data-t="${i}" value="${esc(m.t)}" placeholder="자료 제목" aria-label="자료 제목"><button data-d="${i}" aria-label="자료 삭제">삭제</button></div><textarea data-x="${i}" placeholder="공부할 내용을 붙여넣으세요. 문장은 마침표로 끝내 주세요." aria-label="자료 내용">${esc(m.x)}</textarea></div>`).join('');
+  list.oninput=e=>{const d=e.target.dataset;if(d.t!==undefined)mats[d.t].t=e.target.value;if(d.x!==undefined)mats[d.x].x=e.target.value};
+  list.onclick=e=>{const d=e.target.dataset.d;if(d!==undefined){mats.splice(d,1);setup()}};
+  $('#key').oninput=e=>{CFG.key=e.target.value.trim();saveCfg()};$('#mdl').oninput=e=>{CFG.model=e.target.value.trim()||DEFAULT_MODEL;saveCfg()};
+  $('#evy').onchange=e=>{CFG.every=+e.target.value;saveCfg()};
+  $('#fbtn').onclick=()=>$('#fin').click();
+  $('#fin').onchange=async e=>{const bad=await loadFiles([...e.target.files],$('#fst'));setup();if(bad.length)$('#fst').textContent='불러오지 못한 파일 — '+bad.join(' / ')};
+  $('#dbtn').onclick=()=>$('#dir').click();
+  $('#dir').onchange=async e=>{
+    const st=$('#fst'),fs=[...e.target.files].filter(f=>/\.(pdf|asc|txt|md)$/i.test(f.name)&&!/(^|\/)\./.test(f.webkitRelativePath||f.name))
+      .sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,'ko',{numeric:true}));
+    if(!fs.length){st.textContent='이 폴더에 PDF, ASC, TXT, MD 파일이 없어요.';return}
+    mats=[];const bad=await loadFiles(fs,st);
+    if(CFG.key.trim())return startBuild(bad);
+    setup();$('#fst').textContent=`${mats.length}개 파일을 불러왔어요. Groq API 키를 넣고 '전자책 만들기'를 누르세요.`+(bad.length?' 불러오지 못한 파일 — '+bad.join(' / '):'');
+  };
+  $('#add').onclick=()=>{mats.push({t:'',x:''});setup()};
+  $('#smp').onclick=()=>{mats=SAMPLE.map(m=>({...m}));setup()};
+  $('#go').onclick=()=>startBuild([]);
+}
+
+function openBook(ci,pi){S={mode:'book',ci,pi};drawBook(true)}
+function drawBook(flip){
+  const c=book[S.ci],p=c.pages[S.pi],n=c.pages.length,last=S.pi===n-1,nb=c.pages.filter(x=>x.type==='body').length,bi=c.pages.slice(0,S.pi+1).filter(x=>x.type==='body').length;
+  let h='';
+  if(p.type==='cover')h=`<div class="page cover ${flip?'flip':''}"><small>${S.ci+1}권 / 총 ${book.length}권</small><h2>${esc(c.title)}</h2><small>${nb}쪽 분량 · 읽고 나면 시험이 나와요</small></div>`;
+  else if(p.type==='intro'){
+    h=`<div class="page ${flip?'flip':''}"><h3 style="font-size:22px;margin-bottom:12px">시작하며</h3><p>${esc(p.hook)}</p>${p.goals&&p.goals.length?`<div class="note" style="font-size:15px;color:var(--ink)"><b>이 책을 읽고 나면</b><ul style="margin:8px 0 0;padding-left:20px">${p.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`:''}</div>`;
+  } else if(p.type==='prereq'){
+    h=`<div class="page ${flip?'flip':''}"><h3 style="font-size:22px;margin-bottom:6px">먼저 알아두면 좋은 기초</h3><p style="font-size:15px;color:var(--sub)">본문을 읽기 전에 이 용어들만 가볍게 훑어보세요.</p>${p.items.map(t=>`<div class="term"><b>${esc(t.term)}</b>${esc(t.desc)}</div>`).join('')}</div>`;
+  } else if(p.type==='rc'){
+    h=`<div class="page ${flip?'flip':''}" style="font-size:16px;line-height:1.7"><h3 style="font-size:22px;margin-bottom:8px">RC 충전 곡선</h3><p>전압이 시정수 τ만큼의 시간에 최종값의 63.2%까지 오르고, 약 5τ면 거의 다 충전돼요. 아래 슬라이더로 R과 C를 바꿔 곡선이 어떻게 변하는지 보세요.</p><div id="rcsvg"></div><div class="note" id="rcl"></div>
+    <div style="font-family:var(--sans);font-size:14px;margin-top:10px">저항 R <input type="range" id="rr" min="-1" max="1" step="0.05" value="0" style="width:100%"></div><div style="font-family:var(--sans);font-size:14px">커패시터 C <input type="range" id="rcc" min="-1" max="1" step="0.05" value="0" style="width:100%"></div></div>`;
+  } else if(p.type==='body'&&p.ai){
+    let t=esc(p.text);p.keys.forEach(k=>{t=t.replace(esc(k),`<mark>${esc(k)}</mark>`)});
+    h=`<div class="page ${flip?'flip':''}">`+t.split(/\n+/).map(x=>`<p>${x}</p>`).join('')+`<div class="note">💡 이 쪽의 핵심어: ${p.keys.map(esc).join(', ')}</div><div class="pno">${bi} / ${nb}</div></div>`;
+  } else if(p.type==='body'){
+    h=`<div class="page ${flip?'flip':''}">`+p.s.map(s=>{const k=s.k[0];return `<p>${esc(s.t).replace(esc(k),`<mark>${esc(k)}</mark>`)}</p>`}).join('')+`<div class="note">💡 이 쪽의 핵심어: ${p.s.map(s=>esc(s.k[0])).join(', ')}</div><div class="pno">${bi} / ${nb}</div></div>`;
+  } else {
+    const ks=c.sum&&c.sum.length?c.sum:[...new Set(c.sents.map(s=>s.k[0]))];
+    h=`<div class="page ${flip?'flip':''}"><h3 style="font-size:24px;margin-bottom:10px">한눈에 정리</h3><p>${esc(c.title)}에서 꼭 기억할 핵심어예요. 뜻이 바로 떠오르는지 확인해 보세요.</p><div class="chips">${ks.map(k=>`<span class="chip">${esc(k)}</span>`).join('')}</div></div>`;
+  }
+  app.innerHTML=`<div class="top"><span>📖 ${esc(c.title)}</span><span>${S.pi+1} / ${n}</span></div><div class="bar"><i style="width:${(S.pi+1)/n*100}%"></i></div>${h}
+  <div class="nav"><button id="pv" ${S.pi?'':'disabled'}>← 이전</button><button class="pri" id="nx">${last?(isExam(S.ci)?(S.ci===book.length-1?'기말고사 보기':'중간고사 보기'):'다음 권으로'):'다음 쪽 →'}</button></div>`;
+  $('#pv').onclick=()=>{S.pi--;drawBook(true)};
+  if(p.type==='rc')bindRC(c.rc);
+  $('#nx').onclick=()=>last?(isExam(S.ci)?startExam():openBook(S.ci+1,0)):(S.pi++,drawBook(true));
+  window.scrollTo(0,0);
+}
+
+function startExam(){
+  const e=makeBank(S.ci);S={mode:'exam',ci:S.ci,qs:e.pick,bank:e.bank,i:0,ans:[],done:false};drawQ();
+}
+const examName=()=>S.ci===book.length-1?'기말고사':'중간고사';
+function drawQ(){
+  const q=S.qs[S.i];
+  app.innerHTML=`<div class="top"><span>✏️ ${examName()} · ${esc(book[S.ci].title)}</span><span>문제은행 ${S.bank}문제 중 후보 ${S.qs.length}문제</span></div>
+  <div class="bar"><i style="width:${S.i/S.qs.length*100}%"></i></div>
+  <div class="page flip" style="min-height:auto;font-size:17px"><span class="lv">${q.lv}수준</span> ${S.i+1}번
+  <div class="q">${q.lv===2?'다음 문장이 맞으면 O, 틀리면 X를 고르세요.<br><br>':''}${esc(q.q).replace('＿＿＿＿','<mark>＿＿＿＿</mark>')}</div>
+  ${q.ch.map((c,i)=>`<button class="ch" data-i="${i}">${esc(c)}</button>`).join('')}<div id="fb"></div></div>`;
+  app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
+    const pick=+b.dataset.i;S.ans[S.i]=pick;
+    app.querySelectorAll('.ch').forEach((x,i)=>{x.disabled=true;x.style.opacity=1;if(i===q.ans)x.classList.add('right');else if(i===pick)x.classList.add('wrong')});
+    $('#fb').innerHTML=`<div class="exp">${pick===q.ans?'✅ 정답!':'❌ 아쉬워요.'}<br>${esc(q.exp).replace(/\n/g,'<br>')}</div><div class="nav"><button class="pri" id="n2">${S.i===S.qs.length-1?'결과 보기':'다음 문제'}</button></div>`;
+    $('#n2').onclick=()=>{S.i++;S.i<S.qs.length?drawQ():result()};
+  });
+  window.scrollTo(0,0);
+}
+
+function result(){
+  const ok=S.qs.filter((q,i)=>S.ans[i]===q.ans).length, finalBook=S.ci===book.length-1;
+  app.innerHTML=`<div class="page" style="min-height:auto"><div style="font-size:14px;color:var(--sub);font-family:var(--sans)">${examName()} 결과</div>
+  <div class="score">${ok} / ${S.qs.length}</div>
+  ${S.qs.map((q,i)=>`<div class="res">${S.ans[i]===q.ans?'✅':'❌'} ${i+1}번 (${q.lv}수준) — ${esc(q.exp.split('\n').pop()).slice(0,60)}…</div>`).join('')}
+  <div class="ask">${finalBook?'마무리할까요?':'다음으로 넘길까요?'}</div></div>
+  <div class="nav"><button id="rv">📚 복습하기</button><button class="pri" id="nxt">${finalBook?'완독하기':'다음으로 넘기기'}</button></div>`;
+  $('#rv').onclick=()=>openBook(grpStart(S.ci),0);
+  $('#nxt').onclick=()=>finalBook?fin():openBook(S.ci+1,0);
+  window.scrollTo(0,0);
+}
+function fin(){
+  app.innerHTML=`<div class="page cover" style="min-height:60vh"><h2>모든 책을 다 읽었어요 🎉</h2><small>${book.length}권 완독 · 마지막 챕터 시험까지 끝!</small></div>
+  <div class="nav"><button id="r1">처음부터 다시 읽기</button><button class="pri" id="r2">새 자료 넣기</button></div>`;
+  $('#r1').onclick=()=>openBook(0,0);$('#r2').onclick=setup;
+}
+setup();
+</script>
+</body>
+</html>
